@@ -37,10 +37,10 @@ export default function MapLibreAdMap({ ads }) {
     function plotMarkers() {
       clearMarkers();
       for (const ad of ads) {
-        if (!ad.latitude || !ad.longitude || cancelled) continue;
+        if (!Number.isFinite(ad.latitude) || !Number.isFinite(ad.longitude) || cancelled) continue;
         const marker = new maplibregl.Marker({ offset: [0, -21] })
           .setLngLat([ad.longitude, ad.latitude])
-          .setPopup(new maplibregl.Popup().setHTML(`<b>${ad.titre}</b>`))
+          .setPopup(new maplibregl.Popup().setText(ad.titre))
           .addTo(map);
         markersRef.current.push(marker);
       }

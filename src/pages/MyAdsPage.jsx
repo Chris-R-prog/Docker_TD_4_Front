@@ -1,4 +1,3 @@
-import React from "react";
 import { useGetMyAds } from "../services/useGetMyAds";
 import { useDeleteAd } from "../services/useDeleted";
 
@@ -8,6 +7,9 @@ export default function MyAdsPage() {
   return (
     <div className="main-container min-h-screen py-8">
       <h2 className="text-2xl font-bold mb-6">Mes annonces créées</h2>
+      {deleteAd.error && (
+        <p className="text-red-500 mb-4">{deleteAd.error.response?.data?.message || "Suppression impossible."}</p>
+      )}
       {isLoading ? (
         <div className="text-center">Chargement...</div>
       ) : error ? (
@@ -28,14 +30,14 @@ export default function MyAdsPage() {
                 <div className="flex flex-col md:items-end mt-2 md:mt-0">
                   <button
                     className="bg-red-600 hover:bg-red-700 text-white text-xs px-4 py-2 rounded mb-2"
-                    disabled={deleteAd.isLoading}
+                    disabled={deleteAd.isPending}
                     onClick={() => {
                       if (window.confirm("Confirmer la suppression de cette annonce ?")) {
                         deleteAd.mutate(ad.id);
                       }
                     }}
                   >
-                    {deleteAd.isLoading ? "Suppression..." : "Supprimer"}
+                    {deleteAd.isPending && deleteAd.variables === ad.id ? "Suppression..." : "Supprimer"}
                   </button>
                   <span className="badge-places badge-green mb-2">{ad.inscrits?.length || 0} inscrit(s)</span>
                   {ad.inscrits && ad.inscrits.length > 0 && (

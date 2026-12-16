@@ -15,6 +15,7 @@ export function useCreateAd() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['ads'] });
+      queryClient.invalidateQueries({ queryKey: ['my-ads'] });
     }
   });
 }

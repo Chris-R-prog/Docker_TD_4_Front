@@ -1,20 +1,19 @@
-// src/services/useDeleteAd.js
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import api from "./axios";
+import { useAuthStore } from "../features/authStore";
 
 export function useDeleteAd() {
+  const token = useAuthStore(s => s.token);
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (adId) => {
-      const token = localStorage.getItem('token');
-      const res = await fetch(`/api/ads/${adId}`, {
-        method: 'DELETE',
+      await api.delete(`/ads/${adId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      if (!res.ok) throw new Error("Suppression impossible");
-      return adId;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["myAds"] });
+      queryClient.invalidateQueries({ queryKey: ["my-ads"] });
+      queryClient.invalidateQueries({ queryKey: ["ads"] });
     },
   });
 }
